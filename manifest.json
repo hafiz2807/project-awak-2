@@ -1,0 +1,31 @@
+{
+  "name": "Sprint Wisuda - Fitness Tracker",
+  "short_name": "Sprint Wisuda",
+  "description": "Tracker pribadi: berat badan, latihan, postur, dan nutrisi menuju wisuda 15 Agustus.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15171B",
+  "theme_color": "#15171B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

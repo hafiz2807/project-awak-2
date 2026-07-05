@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15171B">
+<title>Sprint Wisuda</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #15171B;
+    color: #E8E6E1;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    padding: 20px 16px 60px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.45;
+  }
+  .mono { font-family: 'Roboto Mono', ui-monospace, 'Courier New', monospace; }
+  .card {
+    background: #1D2025;
+    border: 1px solid #2A2E35;
+    border-radius: 10px;
+    padding: 16px 16px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-family: 'Roboto Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: 1.5px;
+    color: #FF7A45; font-weight: 600;
+  }
+  .hrow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .datetag { font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 11px; color: #8A8F98; }
+  .countrow { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+  .countnum { font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 54px; font-weight: 700; line-height: 1; color: #F5F3EE; }
+  .countlabel { font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 1px; color: #C7C4BC; }
+  .countsub { font-size: 12.5px; color: #8A8F98; margin-top: 2px; }
+  .progouter { height: 6px; background: #2A2E35; border-radius: 3px; overflow: hidden; }
+  .proginner { height: 100%; background: linear-gradient(90deg, #FF7A45, #FFA26B); border-radius: 3px; }
+  .progpct { font-size: 11px; color: #8A8F98; margin-top: 6px; font-family: 'Roboto Mono', ui-monospace, monospace; }
+  .sectitle {
+    font-family: 'Roboto Mono', ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: 1.2px; color: #8A8F98;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .refeedtag { background: #3A2E1E; color: #FFB870; font-size: 10px; padding: 2px 7px; border-radius: 4px; letter-spacing: .5px; }
+  .wgrid { display: flex; justify-content: space-between; gap: 8px; }
+  .wblock { flex: 1; text-align: center; }
+  .wbig { font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 25px; font-weight: 700; color: #F5F3EE; }
+  .wunit { font-size: 11px; color: #8A8F98; margin-top: 2px; }
+  .green { color: #5FBF8F; }
+  .inrow { display: flex; gap: 8px; margin-top: 16px; }
+  input[type=number], input[type=text] {
+    background: #15171B; border: 1px solid #2A2E35; border-radius: 7px;
+    padding: 10px 12px; color: #E8E6E1; font-size: 16px; width: 100%;
+    font-family: inherit;
+  }
+  input:focus { outline: 2px solid #FF7A45; outline-offset: 1px; }
+  button {
+    background: #FF7A45; color: #15171B; border: none; border-radius: 7px;
+    padding: 10px 16px; font-weight: 600; font-size: 14px; cursor: pointer;
+    font-family: inherit;
+  }
+  button:active { transform: scale(.97); }
+  button.ghost { background: #2A2E35; color: #C7C4BC; }
+  button.full { width: 100%; }
+  .caltargets { display: flex; gap: 26px; margin-bottom: 16px; }
+  .calnum { font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 22px; font-weight: 700; color: #FF7A45; }
+  .callabel { font-size: 11px; color: #8A8F98; margin-top: 2px; }
+  .cklist { display: flex; flex-direction: column; gap: 11px; }
+  .ckrow { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .ckrow input[type=checkbox] { width: 18px; height: 18px; accent-color: #FF7A45; flex-shrink: 0; margin-top: 1px; }
+  .ck { font-size: 14px; color: #C7C4BC; }
+  .ck.done { color: #5FBF8F; text-decoration: line-through; text-decoration-color: #3A5A4A; }
+  .sublist { margin-left: 28px; margin-top: -3px; }
+  .subitem { font-size: 12px; color: #6E7278; line-height: 1.65; }
+  .muted { color: #8A8F98; }
+  .small { font-size: 12px; }
+  .nutgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .summary { font-size: 12px; color: #5FBF8F; margin-top: 10px; font-family: 'Roboto Mono', ui-monospace, monospace; }
+  .sparkwrap { margin-top: 14px; }
+  .sparksvg { width: 100%; height: 70px; display: block; }
+  .sparkcap { display: flex; justify-content: space-between; font-size: 10px; color: #6E7278; margin-top: 4px; font-family: 'Roboto Mono', ui-monospace, monospace; }
+  .btnrow { display: flex; gap: 8px; }
+  .btnrow button { flex: 1; }
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #2A2E35; color: #F5F3EE; padding: 8px 16px; border-radius: 20px;
+    font-size: 12.5px; box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    opacity: 0; pointer-events: none; transition: all .2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #storageWarn {
+    background: #3A2E1E; border: 1px solid #5A4630; color: #FFB870;
+    border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 14px;
+  }
+  footer { text-align: center; font-size: 10.5px; color: #5A5E66; margin-top: 6px; }
+  details { margin-bottom: 14px; }
+  summary { cursor: pointer; font-size: 12.5px; color: #8A8F98; padding: 4px 2px; }
+  .installsteps { font-size: 12.5px; color: #A8ACB3; padding: 10px 4px 2px; line-height: 1.7; }
+  .installsteps code { background: #15171B; padding: 1px 5px; border-radius: 4px; font-size: 11px; color: #C7C4BC; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div id="storageWarn" hidden>
+  Mode preview: penyimpanan permanen tidak tersedia di tampilan ini.
+  Unduh file ini dan buka lewat Chrome di HP kamu supaya data tersimpan.
+</div>
+
+<div class="card">
+  <div class="hrow">
+    <span class="eyebrow">SPRINT MENUJU WISUDA</span>
+    <span class="datetag" id="dateTag"></span>
+  </div>
+  <div class="countrow">
+    <div class="countnum" id="countNum">--</div>
+    <div>
+      <div class="countlabel">HARI TERSISA</div>
+      <div class="countsub">Target: 15 Agustus 2026</div>
+    </div>
+  </div>
+  <div class="progouter"><div class="proginner" id="progFill" style="width:0%"></div></div>
+  <div class="progpct" id="progPct"></div>
+</div>
+
+<div class="card">
+  <div class="sectitle">STATUS BERAT BADAN</div>
+  <div class="wgrid">
+    <div class="wblock"><div class="wbig" id="wNow">90</div><div class="wunit">kg saat ini</div></div>
+    <div class="wblock"><div class="wbig" id="wLost">0</div><div class="wunit">kg dari mulai</div></div>
+    <div class="wblock"><div class="wbig">82&#8211;85</div><div class="wunit">kg target</div></div>
+  </div>
+  <div class="sparkwrap" id="spark"></div>
+  <div class="inrow">
+    <input type="text" inputmode="decimal" id="wInput" placeholder="Berat hari ini (kg)">
+    <button id="wSave">Simpan</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sectitle">RENCANA HARI INI <span class="refeedtag" id="refeedTag" hidden>REFEED DAY</span></div>
+  <div class="caltargets">
+    <div><div class="calnum" id="calT">1650</div><div class="callabel">target kalori</div></div>
+    <div><div class="calnum">185g</div><div class="callabel">target protein</div></div>
+  </div>
+  <div class="cklist">
+    <label class="ckrow">
+      <input type="checkbox" id="ckStrength">
+      <span class="ck" id="txStrength">Strength training</span>
+    </label>
+    <div class="sublist" id="strengthList" hidden></div>
+    <label class="ckrow">
+      <input type="checkbox" id="ckCardio">
+      <span class="ck" id="txCardio">Cardio</span>
+    </label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sectitle">RUTINITAS POSTUR</div>
+  <div class="cklist" id="postureList"></div>
+</div>
+
+<div class="card">
+  <div class="sectitle">LOG NUTRISI &amp; LANGKAH</div>
+  <div class="nutgrid">
+    <input type="text" inputmode="numeric" id="calIn" placeholder="Kalori">
+    <input type="text" inputmode="numeric" id="protIn" placeholder="Protein (g)">
+    <input type="text" inputmode="numeric" id="stepIn" placeholder="Langkah">
+  </div>
+  <button class="full" id="nutSave">Simpan log hari ini</button>
+  <div class="summary" id="nutSummary" hidden></div>
+</div>
+
+<div class="card">
+  <div class="sectitle">DATA</div>
+  <div class="btnrow">
+    <button class="ghost" id="btnExport">Backup</button>
+    <button class="ghost" id="btnImport">Restore</button>
+    <button class="ghost" id="btnReset">Reset</button>
+  </div>
+  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <div class="small muted" style="margin-top:10px">
+    Backup mengunduh file JSON berisi semua data. Lakukan tiap refeed day (Minggu) supaya progress aman kalau ganti HP atau browser kereset.
+  </div>
+</div>
+
+<details class="card">
+  <summary>Cara pasang di layar utama (baca sekali)</summary>
+  <div class="installsteps">
+    1. Pastikan file ini ada di folder <b>Download</b> HP kamu.<br>
+    2. Buka <b>Chrome</b>, ketik di address bar:<br>
+    <code>file:///sdcard/Download/wisuda-tracker.html</code><br>
+    3. Setelah halaman terbuka, tekan menu <b>&#8942;</b> (kanan atas) &#8594; <b>"Tambahkan ke layar utama"</b>.<br>
+    4. Ikon "Sprint Wisuda" muncul di homescreen &#8212; buka dari situ setiap hari.<br><br>
+    Catatan: data tersimpan di Chrome HP ini. Jangan hapus "data situs" Chrome, dan rutin tekan tombol <b>Backup</b>. Kalau langkah 3 tidak muncul, cukup simpan alamat di langkah 2 sebagai bookmark &#8212; fungsinya sama.
+  </div>
+</details>
+
+<footer>Data tersimpan lokal di perangkat ini. Tidak dikirim ke mana pun.</footer>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- konfigurasi rencana ---------- */
+var START = new Date(2026, 6, 5);    /* 5 Juli 2026 */
+var END = new Date(2026, 7, 15);     /* 15 Agustus 2026 */
+var START_WEIGHT = 90;
+var GOAL_HIGH = 85;
+var GOAL_LOW = 82;
+var CAL_TARGET = 1650;
+var CAL_REFEED = 2400;
+var STRENGTH_DAYS = [1, 3, 5];       /* Sen, Rab, Jum */
+var CARDIO_DAYS = [2, 4, 6];         /* Sel, Kam, Sab */
+var REFEED_DAY = 0;                  /* Minggu */
+
+var POSTURE_ITEMS = [
+  'Chest opener stretch \u2014 2x30 detik',
+  'Doorway stretch \u2014 2x30 detik/sisi',
+  'Chin tuck \u2014 3x10 rep',
+  'Wall angel \u2014 3x10 rep',
+  'Cat-cow stretch \u2014 10 rep',
+  'Face pull / reverse fly \u2014 3x15'
+];
+var STRENGTH_ITEMS = [
+  'Squat \u2014 4x12-15',
+  'Push-up \u2014 4x max rep',
+  'Row \u2014 4x12-15',
+  'Glute bridge \u2014 4x15-20',
+  'Plank \u2014 3x40-60 detik',
+  'Superman hold \u2014 3x30 detik'
+];
+var DAY_NAMES = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+/* ---------- penyimpanan ---------- */
+var persistOK = true;
+try {
+  localStorage.setItem('__probe', '1');
+  localStorage.removeItem('__probe');
+} catch (e) { persistOK = false; }
+
+var mem = {};
+function sGet(k) {
+  if (!persistOK) return mem[k] || null;
+  try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; }
+}
+function sSet(k, v) {
+  if (!persistOK) { mem[k] = v; return; }
+  try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; }
+}
+function safeParse(s) {
+  if (!s) return null;
+  try { var o = JSON.parse(s); return (o && typeof o === 'object') ? o : null; }
+  catch (e) { return null; }
+}
+
+var weights = safeParse(sGet('wt_weights')) || {};
+var logs = safeParse(sGet('wt_logs')) || {};
+
+function persist() {
+  sSet('wt_weights', JSON.stringify(weights));
+  sSet('wt_logs', JSON.stringify(logs));
+}
+
+/* ---------- tanggal ---------- */
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function midnight(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+
+var now = new Date();
+var todayKey = dateKey(now);
+var dow = now.getDay();
+var isRefeed = dow === REFEED_DAY;
+var isStrength = STRENGTH_DAYS.indexOf(dow) >= 0;
+var isCardio = CARDIO_DAYS.indexOf(dow) >= 0;
+
+var t0 = midnight(now);
+var totalDays = Math.round((midnight(END) - midnight(START)) / 864e5);
+var daysLeft = Math.max(0, Math.round((midnight(END) - t0) / 864e5));
+var elapsed = Math.min(totalDays, Math.max(0, Math.round((t0 - midnight(START)) / 864e5)));
+var progressPct = totalDays > 0 ? Math.round(elapsed / totalDays * 100) : 100;
+
+/* ---------- util ---------- */
+function $(id) { return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1700);
+}
+function defaultLog() {
+  return { cal: null, protein: null, steps: null, strength: false, cardio: false,
+           posture: POSTURE_ITEMS.map(function () { return false; }) };
+}
+function todayLog() {
+  if (!logs[todayKey]) logs[todayKey] = defaultLog();
+  var l = logs[todayKey];
+  if (!l.posture || l.posture.length !== POSTURE_ITEMS.length) {
+    l.posture = POSTURE_ITEMS.map(function () { return false; });
+  }
+  return l;
+}
+function numFrom(el) {
+  var v = String(el.value || '').replace(',', '.').trim();
+  if (v === '') return null;
+  var n = parseFloat(v);
+  return isNaN(n) ? null : n;
+}
+
+/* ---------- render: header ---------- */
+$('dateTag').textContent = DAY_NAMES[dow] + ', ' + todayKey;
+$('countNum').textContent = daysLeft;
+$('progFill').style.width = progressPct + '%';
+$('progPct').textContent = progressPct + '% perjalanan dilalui';
+
+/* ---------- render: berat ---------- */
+function renderWeights() {
+  var keys = Object.keys(weights).sort();
+  var latest = keys.length ? weights[keys[keys.length - 1]] : START_WEIGHT;
+  $('wNow').textContent = latest;
+  var diff = Math.round((START_WEIGHT - latest) * 10) / 10;
+  var el = $('wLost');
+  if (diff > 0) { el.textContent = '-' + diff; el.className = 'wbig green'; }
+  else if (diff < 0) { el.textContent = '+' + Math.abs(diff); el.className = 'wbig'; }
+  else { el.textContent = '0'; el.className = 'wbig'; }
+  renderSpark(keys);
+}
+function renderSpark(keys) {
+  var box = $('spark');
+  if (keys.length < 2) {
+    box.innerHTML = '<div class="muted small">Isi berat minimal 2 hari untuk melihat grafik tren.</div>';
+    return;
+  }
+  var vals = keys.map(function (k) { return weights[k]; });
+  var min = Math.min.apply(null, vals.concat([GOAL_LOW]));
+  var max = Math.max.apply(null, vals.concat([START_WEIGHT]));
+  if (max - min < 1) max = min + 1;
+  var W = 300, H = 70, P = 6;
+  function X(i) { return P + (i / (vals.length - 1)) * (W - 2 * P); }
+  function Y(v) { return H - P - ((v - min) / (max - min)) * (H - 2 * P); }
+  var pts = vals.map(function (v, i) { return X(i) + ',' + Y(v); }).join(' ');
+  var gy = Y(GOAL_HIGH);
+  box.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="sparksvg">' +
+    '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#5FBF8F" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"></line>' +
+    '<polyline points="' + pts + '" fill="none" stroke="#FF7A45" stroke-width="2"></polyline>' +
+    '</svg>' +
+    '<div class="sparkcap"><span>' + keys[0].slice(5) + '</span>' +
+    '<span>garis putus = target ' + GOAL_HIGH + ' kg</span>' +
+    '<span>' + keys[keys.length - 1].slice(5) + '</span></div>';
+}
+$('wSave').addEventListener('click', function () {
+  var v = numFrom($('wInput'));
+  if (v === null || v <= 0 || v > 300) { toast('Isi berat yang valid dulu'); return; }
+  weights[todayKey] = v;
+  persist();
+  $('wInput').value = '';
+  renderWeights();
+  toast('Berat tersimpan');
+});
+
+/* ---------- render: rencana hari ini ---------- */
+$('calT').textContent = isRefeed ? CAL_REFEED : CAL_TARGET;
+if (isRefeed) $('refeedTag').hidden = false;
+if (isStrength) $('txStrength').textContent = 'Strength training (dijadwalkan hari ini)';
+if (isCardio) $('txCardio').textContent = 'Cardio (dijadwalkan hari ini)';
+if (isStrength) {
+  var sl = $('strengthList');
+  sl.hidden = false;
+  STRENGTH_ITEMS.forEach(function (it) {
+    var d = document.createElement('div');
+    d.className = 'subitem';
+    d.textContent = '\u00B7 ' + it;
+    sl.appendChild(d);
+  });
+}
+function bindWorkout(cbId, txId, field) {
+  var cb = $(cbId), tx = $(txId);
+  var l = logs[todayKey];
+  cb.checked = !!(l && l[field]);
+  tx.className = cb.checked ? 'ck done' : 'ck';
+  cb.addEventListener('change', function () {
+    var t = todayLog();
+    t[field] = cb.checked;
+    persist();
+    tx.className = cb.checked ? 'ck done' : 'ck';
+  });
+}
+bindWorkout('ckStrength', 'txStrength', 'strength');
+bindWorkout('ckCardio', 'txCardio', 'cardio');
+
+/* ---------- render: postur ---------- */
+(function buildPosture() {
+  var wrap = $('postureList');
+  var saved = (logs[todayKey] && logs[todayKey].posture) || [];
+  POSTURE_ITEMS.forEach(function (item, i) {
+    var lab = document.createElement('label');
+    lab.className = 'ckrow';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!saved[i];
+    var sp = document.createElement('span');
+    sp.className = cb.checked ? 'ck done' : 'ck';
+    sp.textContent = item;
+    cb.addEventListener('change', function () {
+      var t = todayLog();
+      t.posture[i] = cb.checked;
+      persist();
+      sp.className = cb.checked ? 'ck done' : 'ck';
+    });
+    lab.appendChild(cb);
+    lab.appendChild(sp);
+    wrap.appendChild(lab);
+  });
+})();
+
+/* ---------- render: nutrisi ---------- */
+function renderNutSummary() {
+  var l = logs[todayKey];
+  var el = $('nutSummary');
+  if (l && (l.cal !== null || l.protein !== null || l.steps !== null)) {
+    el.hidden = false;
+    el.textContent = 'Tersimpan: ' + (l.cal || 0) + ' kal \u00B7 ' +
+      (l.protein || 0) + 'g protein \u00B7 ' + (l.steps || 0) + ' langkah';
+  } else {
+    el.hidden = true;
+  }
+}
+$('nutSave').addEventListener('click', function () {
+  var t = todayLog();
+  var c = numFrom($('calIn')), p = numFrom($('protIn')), s = numFrom($('stepIn'));
+  if (c !== null) t.cal = Math.round(c);
+  if (p !== null) t.protein = Math.round(p);
+  if (s !== null) t.steps = Math.round(s);
+  persist();
+  $('calIn').value = ''; $('protIn').value = ''; $('stepIn').value = '';
+  renderNutSummary();
+  toast('Log tersimpan');
+});
+
+/* ---------- data: backup / restore / reset ---------- */
+$('btnExport').addEventListener('click', function () {
+  var payload = { app: 'wisuda-tracker', exportedAt: new Date().toISOString(),
+                  weights: weights, logs: logs };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wisuda-tracker-backup-' + todayKey + '.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Backup diunduh');
+});
+$('btnImport').addEventListener('click', function () { $('impFile').click(); });
+$('impFile').addEventListener('change', function (ev) {
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    var data = safeParse(r.result);
+    if (!data || typeof data.weights !== 'object' || typeof data.logs !== 'object') {
+      toast('File backup tidak valid'); return;
+    }
+    if (!confirm('Ganti semua data sekarang dengan isi backup ini?')) return;
+    weights = data.weights || {};
+    logs = data.logs || {};
+    persist();
+    location.reload();
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+});
+$('btnReset').addEventListener('click', function () {
+  if (!confirm('Hapus SEMUA data (berat, log, checklist)? Tidak bisa dibatalkan.')) return;
+  weights = {}; logs = {};
+  persist();
+  location.reload();
+});
+
+/* ---------- lain-lain ---------- */
+if (!persistOK) $('storageWarn').hidden = false;
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && dateKey(new Date()) !== todayKey) location.reload();
+});
+
+renderWeights();
+renderNutSummary();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('service-worker.js').catch(function () {});
+  });
+}
+})();
+</script>
+</body>
+</html>
